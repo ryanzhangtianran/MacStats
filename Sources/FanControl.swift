@@ -36,12 +36,13 @@ final class FanControl: ObservableObject {
             && FileManager.default.contentsEqual(atPath: installed, andPath: bundled)
     }
 
-    /// 返回错误信息，成功为 nil。
+    /// 返回错误信息，成功为 nil。xattr：去掉随 App 继承的下载隔离标记，否则系统可能拦截助手。
     private static func install() -> String? {
         let script = """
         on run argv
             do shell script "/bin/mkdir -p /Library/PrivilegedHelperTools && /usr/bin/install -o root -g admin -m 4750 " & ¬
-                quoted form of item 1 of argv & " " & quoted form of item 2 of argv ¬
+                quoted form of item 1 of argv & " " & quoted form of item 2 of argv & ¬
+                " && /usr/bin/xattr -c " & quoted form of item 2 of argv ¬
                 with prompt "MacStats 需要安装风扇控制助手。" with administrator privileges
         end run
         """
