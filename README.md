@@ -42,3 +42,12 @@ sudo rm /Library/PrivilegedHelperTools/local.macstats.fan
 ./build.sh dmg              # 再打包成 .dmg
 swift icon/make-icon.swift  # 修改图标后重新生成
 ```
+
+## 发布
+
+把 `Info.plist` 里的 `CFBundleShortVersionString` 改成新版本并提交，再推送带说明的标签，GitHub Actions 会自动构建并发布，标签说明就是更新内容：
+
+```sh
+git tag -a v1.0.2 -m "- 更新内容"
+git push origin main v1.0.2
+```
